@@ -31,9 +31,9 @@ class ResetPasswordScreen extends StatelessWidget {
             key: _formKey,
             child: Column(
               children: [
-                SizedBox(height: 25),
-                CommonImageView(imagePath: Assets.imagesLogo, height: 90),
-                SizedBox(height: 25),
+                //SizedBox(height: 25),
+                CommonImageView(imagePath: Assets.imagesLogo, height: 120),
+                SizedBox(height: 15),
                 MyText(
                   text: "Reset Password?",
                   size: 24,

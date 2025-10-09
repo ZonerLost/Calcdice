@@ -38,6 +38,7 @@ class Assets {
   static const String imagesPopup = 'assets/images/Popup.png';
   static const String imagesPremiumPlan = 'assets/images/premiumPlan.png';
   static const String imagesProfileselected = 'assets/images/profileselected.png';
+  static const String imagesR1 = 'assets/images/r1.png';
   static const String imagesRecipe1 = 'assets/images/recipe1.png';
   static const String imagesRr1 = 'assets/images/rr1.png';
   static const String imagesSend = 'assets/images/send.png';
@@ -47,9 +48,11 @@ class Assets {
   static const String imagesStartGame = 'assets/images/startGame.png';
   static const String imagesTick = 'assets/images/tick.png';
   static const String imagesUserProfile = 'assets/images/userProfile.png';
+  static const String imagesWaterTacker = 'assets/images/waterTacker.png';
   static const String svgArabic = 'assets/svg/arabic.svg';
   static const String svgArrowDown = 'assets/svg/arrowDown.svg';
   static const String svgAs = 'assets/svg/as.svg';
+  static const String svgC1 = 'assets/svg/c1.svg';
   static const String svgCalander = 'assets/svg/calander.svg';
   static const String svgChinese = 'assets/svg/chinese.svg';
   static const String svgCorrect = 'assets/svg/correct.svg';

@@ -21,6 +21,7 @@ const kWBGColor = Color(0xFFF3F3F3);
 const kUSLCColor = Color(0xFFBBBBBB);
 const kGLColor = Color(0xFF4A7B46);
 const kGGCColor = Color(0xFF8C8D8B);
+const kBLColor = Color(0xFF51BFF2);
 
 
 

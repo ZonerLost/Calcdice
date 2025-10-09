@@ -25,7 +25,11 @@ class LoginScreen extends StatelessWidget {
   final password = "".obs;
   final _formKey = GlobalKey<FormState>();
   final isChecked = false.obs;
-  @override
+   final RxnString errorMessage = RxnString();
+
+
+
+   @override
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: SafeArea(
@@ -89,9 +93,9 @@ class LoginScreen extends StatelessWidget {
               key: _formKey,
               child: Column(
                 children: [
-                  SizedBox(height: 25),
-                  CommonImageView(imagePath: Assets.imagesLogo, height: 90),
-                  SizedBox(height: 25),
+                  //SizedBox(height: 15),
+                  CommonImageView(imagePath: Assets.imagesLogo, height: 120),
+                  SizedBox(height: 15),
                   MyText(
                     text: "Login to your account",
                     size: 24,
@@ -122,7 +126,14 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ),
                   MyTextField(
-                    onChanged: (val) => password.value = val,
+                    onChanged: (val) {
+                      password.value = val;
+                      if (val.length < 6) {
+                        errorMessage.value = "Invalid Password";
+                      } else {
+                        errorMessage.value = null;
+                      }
+                    },
                     hint: "create your password",
                     marginBottom: 5,
                     suffix: Obx(

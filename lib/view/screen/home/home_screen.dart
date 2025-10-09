@@ -6,13 +6,16 @@ import 'package:caldice/view/custom/my_textfeild.dart';
 import 'package:caldice/view/screen/home/game_dice_screen.dart';
 import 'package:caldice/view/screen/home/recipe_detail_screen.dart';
 import 'package:caldice/view/screen/home/roll_dice_screen.dart';
+import 'package:caldice/view/screen/home/search_screen.dart';
 import 'package:caldice/view/screen/notification/notification_screen.dart';
 import 'package:caldice/view/screen/subscriptions/subscription_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:percent_indicator/circular_percent_indicator.dart';
 
 import '../../../config/constants/app_colors.dart';
+import '../../../config/constants/app_fonts.dart';
 import 'home_bottom_sheet.dart';
 
 
@@ -68,15 +71,23 @@ class HomeScreen extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: MyTextField(
-                    radius: 50,
-                    marginBottom: 0,
-                    filledColor:  const Color(0xFFF9F9F9),
-                    hint: "Search here...",
-                    prefix: Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: CommonImageView(
-                        svgPath: Assets.svgSearch,
+                  child: GestureDetector(
+                    onTap: (){
+                      //Get.to(()=>SearchScreen());
+                    },
+                    child: MyTextField(
+                      onTap:(){
+                        Get.to(()=>SearchScreen());
+                      } ,
+                      radius: 50,
+                      marginBottom: 0,
+                      filledColor:  const Color(0xFFF9F9F9),
+                      hint: "Search here...",
+                      prefix: Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: CommonImageView(
+                          svgPath: Assets.svgSearch,
+                        ),
                       ),
                     ),
                   ),
@@ -100,7 +111,299 @@ class HomeScreen extends StatelessWidget {
         physics: BouncingScrollPhysics(),
         child: Column(
           children: [
-          Padding(
+            SizedBox(height: 15,),
+            Padding(
+              padding: AppSizes.HORIZONTAL,
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: ShapeDecoration(
+                  color: kQuaternaryColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        SizedBox(
+                          width: 170,
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: CircularPercentIndicator(
+                              radius: 70.0,
+                              lineWidth: 13.0,
+                              animation: true,
+                              percent: 0.3,
+                              circularStrokeCap: CircularStrokeCap.round,
+                              progressColor: kPrimaryColor,
+                              backgroundColor: Colors.grey.shade200,
+                              center: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: '325',
+                                          style: TextStyle(
+                                            color: kBlackColor,
+                                            fontSize: 22,
+                                            fontFamily: AppFonts.satoshi,
+                                            fontWeight: FontWeight.w700,
+                                            height: 0.91,
+                                            letterSpacing: -0.22,
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text: ' ',
+                                          style: TextStyle(
+                                            color: kBlackColor,
+                                            fontSize: 16,
+                                            fontFamily: AppFonts.satoshi,
+                                            fontWeight: FontWeight.w500,
+                                            height: 1.25,
+                                            letterSpacing: -0.16,
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text: 'cal',
+                                          style: TextStyle(
+                                            color: kTextColor,
+                                            fontSize: 14,
+                                            fontFamily: AppFonts.satoshi,
+                                            fontWeight: FontWeight.w500,
+                                            height: 1.43,
+                                            letterSpacing: -0.14,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  SizedBox(height: 3),
+                                  MyText(
+                                    text: "This Month",
+                                    size: 14,
+                                    weight: FontWeight.w600,
+                                    color: kTextColor,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Column(
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  height: 35,
+                                  width: 2,
+                                  color: kPrimaryColor,
+                                ),
+                                SizedBox(width: 10),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyText(
+                                      text: "Calories Eaten",
+                                      size: 12,
+                                      weight: FontWeight.w600,
+                                      color: kTextColor,
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text.rich(
+                                      TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: '1267 ',
+                                            style: TextStyle(
+                                              color: kBlackColor,
+                                              fontSize: 16,
+                                              fontFamily: AppFonts.satoshi,
+                                              fontWeight: FontWeight.w600,
+                                              height: 1.25,
+                                              letterSpacing: -0.16,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: 'cal',
+                                            style: TextStyle(
+                                              color: kTextColor,
+                                              fontSize: 14,
+                                              fontFamily: AppFonts.satoshi,
+                                              fontWeight: FontWeight.w500,
+                                              height: 1.43,
+                                              letterSpacing: -0.14,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 20),
+                            Row(
+                              children: [
+                                Container(
+                                  height: 35,
+                                  width: 2,
+                                  color: kPrimaryColor,
+                                ),
+                                SizedBox(width: 10),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyText(
+                                      text: "Calories Eaten",
+                                      size: 12,
+                                      weight: FontWeight.w600,
+                                      color: kTextColor,
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text.rich(
+                                      TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: '1267 ',
+                                            style: TextStyle(
+                                              color: kBlackColor,
+                                              fontSize: 16,
+                                              fontFamily: AppFonts.satoshi,
+                                              fontWeight: FontWeight.w600,
+                                              height: 1.25,
+                                              letterSpacing: -0.16,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: 'cal',
+                                            style: TextStyle(
+                                              color: kTextColor,
+                                              fontSize: 14,
+                                              fontFamily: AppFonts.satoshi,
+                                              fontWeight: FontWeight.w500,
+                                              height: 1.43,
+                                              letterSpacing: -0.14,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 20),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            children: [
+                              MyText(
+                                text: "Carbs",
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: kTextColor,
+                              ),
+                              SizedBox(height: 5),
+                              SizedBox(
+                                height: 5,
+                                child: LinearProgressIndicator(
+                                  value: 0.6, // between 0.0 and 1.0
+                                  backgroundColor: Colors.grey.shade200,
+                                  color: Color(0xFFEA4335),
+                                  minHeight: 6,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              SizedBox(height: 5),
+                              MyText(
+                                text: "8/222g",
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: kBlackColor,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 15),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              MyText(
+                                text: "Proteins",
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: kTextColor,
+                              ),
+                              SizedBox(height: 5),
+                              SizedBox(
+                                height: 5,
+                                child: LinearProgressIndicator(
+                                  value: 0.6, // between 0.0 and 1.0
+                                  backgroundColor: Colors.grey.shade200,
+                                  color: Color(0xFF4285F4),
+                                  minHeight: 6,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              SizedBox(height: 5),
+                              MyText(
+                                text: "8/222g",
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: kBlackColor,
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 15),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              MyText(
+                                text: "Fats",
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: kTextColor,
+                              ),
+                              SizedBox(height: 5),
+                              SizedBox(
+                                height: 5,
+                                child: LinearProgressIndicator(
+                                  value: 0.6, // between 0.0 and 1.0
+                                  backgroundColor: Colors.grey.shade200,
+                                  color: kPrimaryColor,
+                                  minHeight: 6,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              SizedBox(height: 5),
+                              MyText(
+                                text: "8/222g",
+                                size: 12,
+                                weight: FontWeight.w600,
+                                color: kBlackColor,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
             padding: AppSizes.DEFAULT,
             child: Stack(
               children: [
@@ -181,7 +484,7 @@ class HomeScreen extends StatelessWidget {
             ),
             SizedBox(height: 10,),
             SizedBox(
-              height: 215,
+              height: 230,
               child: ListView.builder(
                 itemCount: 10,
                 shrinkWrap: true,
@@ -325,7 +628,7 @@ class HomeScreen extends StatelessWidget {
             ),
             SizedBox(height: 10,),
             SizedBox(
-              height: 215,
+              height: 230,
               child: ListView.builder(
                 itemCount: 10,
                 shrinkWrap: true,

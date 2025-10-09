@@ -12,8 +12,10 @@ import 'package:caldice/view/screen/complete_profile/complete_profile_screen.dar
 import 'package:caldice/view/screen/home/game_dice_screen.dart';
 import 'package:caldice/view/screen/home/home_screen.dart';
 import 'package:caldice/view/screen/home/recipe_detail_screen.dart';
+import 'package:caldice/view/screen/home/restaurants_detail_screen.dart';
 import 'package:caldice/view/screen/home/roll_dice_result_screen.dart';
 import 'package:caldice/view/screen/home/roll_dice_screen.dart';
+import 'package:caldice/view/screen/home/search_screen.dart';
 import 'package:caldice/view/screen/notification/notification_screen.dart';
 import 'package:caldice/view/screen/profile/account_setting_screen.dart';
 import 'package:caldice/view/screen/profile/change_password_screen.dart';

@@ -88,7 +88,7 @@ class _SplashScreenState extends State<SplashScreen>
               scale: _logoAnimation,
               child: CommonImageView(
                 imagePath: Assets.imagesLogo,
-                height: 130,
+                height: 230,
               ),
             ),
           ],

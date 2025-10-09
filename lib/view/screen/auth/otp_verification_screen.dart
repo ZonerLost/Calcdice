@@ -30,9 +30,9 @@ class OtpVerificationScreen extends StatelessWidget {
             key: _formKey,
             child: Column(
               children: [
-                SizedBox(height: 25),
-                CommonImageView(imagePath: Assets.imagesLogo, height: 90),
-                SizedBox(height: 25),
+                //SizedBox(height: 25),
+                CommonImageView(imagePath: Assets.imagesLogo, height: 120),
+                SizedBox(height: 15),
                 MyText(
                   text: "Verification Code",
                   size: 24,

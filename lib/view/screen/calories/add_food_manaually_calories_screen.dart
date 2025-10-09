@@ -4,7 +4,11 @@ import 'package:caldice/view/custom/custom_appbar.dart';
 import 'package:caldice/view/custom/my_button.dart';
 import 'package:caldice/view/custom/my_text_widget.dart';
 import 'package:caldice/view/custom/my_textfeild.dart';
+import 'package:caldice/view/screen/calories/food_scanner_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
 
 import '../../../config/constants/app_colors.dart';
 import '../../../generated/assets.dart';
@@ -12,8 +16,9 @@ import '../../../generated/assets.dart';
 
 
 class AddFoodManuallyCaloriesScreen extends StatelessWidget {
-  const AddFoodManuallyCaloriesScreen({super.key});
-  @override
+   AddFoodManuallyCaloriesScreen({super.key});
+   final RxString scanResult = ''.obs;
+   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 2,
@@ -23,8 +28,30 @@ class AddFoodManuallyCaloriesScreen extends StatelessWidget {
         ),
         bottomNavigationBar: Padding(
           padding: AppSizes.DEFAULT,
-          child: MyButton(onTap: (){}, buttonText: "Scan Food",),
+          child: MyButton(
+            onTap: () async {
+              String? res = await SimpleBarcodeScanner.scanBarcode(
+                context,
+                barcodeAppBar: const BarcodeAppBar(
+                  appBarTitle: 'Scan Ticket',
+                  centerTitle: true,
+                  enableBackButton: true,
+                  backButtonIcon: Icon(Icons.arrow_back),
+                ),
+                isShowFlashIcon: true,
+                delayMillis: 2000,
+                cameraFace: CameraFace.back,
+              );
+
+              // Update reactive variable instead of using setState
+              if (res != null && res != '-1') {
+                scanResult.value = res;
+              }
+            },
+            buttonText: "Scan Food",
+          ),
         ),
+
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

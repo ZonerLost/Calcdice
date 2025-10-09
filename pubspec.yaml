@@ -47,6 +47,8 @@ dependencies:
   flutter_slidable:
   percent_indicator: ^4.2.5
   fl_chart: ^1.1.1
+  mobile_scanner: ^5.2.3
+  simple_barcode_scanner: ^0.3.0
 
 
 dev_dependencies:

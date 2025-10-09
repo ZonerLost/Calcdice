@@ -257,21 +257,7 @@ class RecipeDetailScreen extends StatelessWidget {
                     ),
                     SizedBox(height: 20),
                     Divider(thickness: 0.5),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          MyText(
-                            text: "Ingredients",
-                            size: 18,
-                            weight: FontWeight.w600,
-                            color: kBlackColor,
-                          ),
-                          Icon(Icons.add),
-                        ],
-                      ),
-                    ),
+                    ExpandableIngredients(),
                     Divider(),
                     ExpandableRestaurants(),
                     Divider(),
@@ -286,6 +272,90 @@ class RecipeDetailScreen extends StatelessWidget {
     );
   }
 }
+
+class ExpandableIngredients extends StatelessWidget {
+  final RxBool isExpanded = false.obs;
+
+  ExpandableIngredients({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: () {
+              isExpanded.value = !isExpanded.value; // toggle expand/collapse
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MyText(
+                  text: "Ingredients",
+                  size: 18,
+                  weight: FontWeight.w600,
+                  color: kBlackColor,
+                ),
+                Obx(
+                  () => Icon(
+                    isExpanded.value
+                        ? Icons
+                              .remove // show minus if expanded
+                        : Icons.add, // show plus if collapsed
+                    color: kBlackColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Expandable List
+          Obx(
+            () => AnimatedCrossFade(
+              duration: const Duration(milliseconds: 300),
+              crossFadeState: isExpanded.value
+                  ? CrossFadeState.showFirst
+                  : CrossFadeState.showSecond,
+              firstChild: ListView.builder(
+                itemCount: 6,
+                shrinkWrap: true,
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 8.0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: MyText(
+                            text: "${index +1}.  Olive oil",
+                            size: 16,
+                            weight: FontWeight.w600,
+                            color: kTextColor,
+                          ),
+                        ),
+                        MyText(
+                          text: "100g",
+                          size: 14,
+                          weight: FontWeight.w600,
+                          color: kTextColor,
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              secondChild: const SizedBox.shrink(), // hidden state
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 
 class ExpandableRestaurants extends StatelessWidget {
   final RxBool isExpanded = false.obs;
